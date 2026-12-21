@@ -189,8 +189,8 @@ details.more summary{cursor:pointer;font-size:14px;color:var(--muted);min-height
 .v2 .drop .ico{width:52px;height:52px;border-radius:14px}
 .v2 .drop b{font-size:17px}.v2 .drop .f{color:var(--muted);font-size:13px}
 .v2 .safe{display:flex;gap:6px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin:4px 0 0}
-.v2 .work{display:grid;gap:16px;align-items:start}
-@media(min-width:1000px){.v2 .work{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.v2 .side2{position:sticky;top:76px}}
+.v2 .workarea{display:grid;gap:16px;align-items:start}
+@media(min-width:1000px){.v2 .workarea{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.v2 .side2{position:sticky;top:76px}}
 .v2 .head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
 .v2 .head h2{font-size:15px;font-weight:600;margin:0}
 .v2 .addmore{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 6px;color:var(--accent);font-size:14px;font-weight:500;cursor:pointer;border-radius:8px}
@@ -339,7 +339,7 @@ details.more summary{cursor:pointer;font-size:14px;color:var(--muted);min-height
       <p class="safe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your documents stay on this device</p>
     </section>
 
-    <section id="workView" class="work" hidden>
+    <section id="workView" class="workarea" hidden>
       <div>
         <div class="head"><h2>Sheet</h2><label class="addmore">+ Add more<input type="file" id="fileMore" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" multiple></label></div>
         <div class="sheet2" id="sheetGrid" role="group" aria-label="A4 sheet: tap a part to adjust or replace it"></div>
