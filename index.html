@@ -179,6 +179,91 @@ details.more summary{cursor:pointer;font-size:14px;color:var(--muted);min-height
 .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toast .btn{min-height:36px;color:var(--accent)}
 
+/* ===== v2 layout: one sheet that is also the editor; problems only; export bar always in reach ===== */
+.v2 .topbar2{display:flex;align-items:center;gap:10px;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg)}
+.v2 .topbar2 h1{font-size:17px;font-weight:600;margin:0;flex:1}
+.v2 .newbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:14px;cursor:pointer}
+.v2 .newbtn:hover{background:var(--panel2);color:var(--fg)}.v2 .newbtn svg{width:18px;height:18px}
+.v2 .main2{max-width:1180px;margin:0 auto;padding-block:16px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.v2 .drop{padding:34px 18px;gap:12px;background:var(--panel)}
+.v2 .drop .ico{width:52px;height:52px;border-radius:14px}
+.v2 .drop b{font-size:17px}.v2 .drop .f{color:var(--muted);font-size:13px}
+.v2 .safe{display:flex;gap:6px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin:4px 0 0}
+.v2 .work{display:grid;gap:16px;align-items:start}
+@media(min-width:1000px){.v2 .work{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.v2 .side2{position:sticky;top:76px}}
+.v2 .head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.v2 .head h2{font-size:15px;font-weight:600;margin:0}
+.v2 .addmore{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 6px;color:var(--accent);font-size:14px;font-weight:500;cursor:pointer;border-radius:8px}
+.v2 .addmore:hover{background:var(--accent-soft)}.v2 .addmore input{display:none}
+.v2 .sheet2{background:#fff;border-radius:6px;aspect-ratio:297/210;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:3%;padding:2.5%;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.4)}
+.v2 .cell{position:relative;display:flex;align-items:center;justify-content:center;height:100%;min-height:0;border-radius:4px;cursor:pointer;border:0;padding:0;background:none;font:inherit;transition:transform .12s}
+.v2 .cell:active{transform:scale(.98)}
+.v2 .cell canvas{width:100%;height:100%;object-fit:contain;display:block}
+.v2 .cell:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.v2 .cell.empty{border:2px dashed #cfd8d3;color:#6f7d76;font-size:12px;line-height:1.3;text-align:center}
+.v2 .cell.empty.need{border-color:#e7a89f;color:#b5544a}
+.v2 .cell.empty b{display:block;font-size:13px;color:inherit}
+.v2 .dot{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.v2 .dot svg{width:11px;height:11px;color:#fff}
+.v2 .dot.ok{background:#2fa866}.v2 .dot.warn{background:#d99a2b}.v2 .dot.bad{background:#d65a4d}
+.v2 .ctag{position:absolute;left:4px;bottom:4px;font-size:10px;font-weight:600;letter-spacing:.02em;background:rgba(17,27,24,.8);color:#fff;padding:2px 6px;border-radius:5px;pointer-events:none}
+.v2 .under{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;margin-top:10px}
+.v2 details.other{margin-top:12px;border-radius:11px;background:var(--panel);border:1px solid var(--line)}
+.v2 details.other summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;font-size:14px;color:var(--muted);cursor:pointer}
+.v2 details.other summary::-webkit-details-marker{display:none}
+.v2 details.other summary::after{content:"›";font-size:18px;transition:transform .15s}
+.v2 details.other[open] summary::after{transform:rotate(90deg)}
+.v2 details.other .tray{padding:0 12px 12px}
+.v2 .side2{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+.v2 .lab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.v2 .namebox{position:relative}
+.v2 .namebox .inp{font-family:var(--mono);font-size:14px;text-transform:uppercase;padding-right:48px}
+.v2 .namebox button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:8px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.v2 .namebox button:hover{background:var(--panel2);color:var(--fg)}.v2 .namebox button svg{width:18px;height:18px}
+.v2 #fileName{font-family:var(--mono);font-weight:600;font-size:16px;color:var(--accent);background:#101914;border-color:#3f5a4c}
+.v2 .tiny{font-size:12px;color:var(--muted);margin:5px 0 0;min-height:0}
+.v2 ul.issues{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.v2 ul.issues li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.4}
+.v2 ul.issues li.warn{background:var(--warn-bg)}.v2 ul.issues li.bad{background:var(--bad-bg)}.v2 ul.issues li.ok{background:var(--ok-bg);color:var(--ok)}
+.v2 ul.issues li i{font-style:normal;font-weight:700;flex:none;width:12px;text-align:center}
+.v2 ul.issues li.warn i{color:var(--warn)}.v2 ul.issues li.bad i{color:var(--bad)}
+.v2 label.same{display:flex;gap:12px;align-items:center;font-size:14px;cursor:pointer;min-height:44px}
+.v2 label.same input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.v2 .faces{display:flex;gap:6px;margin-left:auto;flex-wrap:nowrap;flex:none}
+.v2 .faces canvas{height:46px;width:auto;max-width:40px;border-radius:6px;object-fit:cover;background:#0f1714}
+.v2 .bar{display:grid;gap:10px}
+@media(max-width:999px){.v2 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;grid-template-columns:1.4fr 1fr;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(17,27,24,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .v2.has-work .main2{padding-bottom:96px}}
+.v2 .bar .btn{width:100%}
+.v2 .linkrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v2 .linkbtn{background:none;border:0;color:var(--muted);font-size:13px;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.v2 .status{min-height:0}
+.v2 .progress{justify-content:center}
+.v2 #resetConfirm{margin:0}
+.v2 .tile .tsub{white-space:normal}
+/* tap-a-part menu */
+.menuwrap{position:fixed;inset:0;z-index:15}
+.menuwrap .scrim{position:absolute;inset:0;background:rgba(3,7,5,.62);animation:fade .15s}
+.menuwrap .panel{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--panel);border-radius:18px 18px 0 0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:10px;box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:rise .18s ease-out}
+@media(min-width:700px){.menuwrap .panel{left:50%;right:auto;bottom:auto;top:50%;width:440px;transform:translate(-50%,-50%);border-radius:16px;padding:16px;animation:none}}
+.menuwrap .grab{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 2px}
+@media(min-width:700px){.menuwrap .grab{display:none}}
+.menuwrap .mt{display:flex;align-items:center;justify-content:space-between}.menuwrap .mt b{font-size:16px}
+.menuwrap .x{width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:22px;cursor:pointer}
+.menuwrap .big{background:#0f1714;border-radius:10px;padding:10px;display:grid;place-items:center}
+.menuwrap .big canvas{max-width:100%;max-height:min(220px,32vh);border-radius:4px}
+.menuwrap .act{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 14px;border-radius:11px;border:0;background:var(--panel2);color:var(--fg);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.menuwrap .act:hover{background:#26332d}.menuwrap .act svg{width:20px;height:20px;color:var(--muted);flex:none}
+.menuwrap .act.del{color:var(--bad)}.menuwrap .act.del svg{color:var(--bad)}
+.menuwrap .act select{margin-left:auto;font:inherit;font-size:13px;color:var(--fg);background:#141e1a;border:1px solid var(--line2);border-radius:8px;min-height:34px;max-width:52%}
+.menuwrap .act input[type=file]{display:none}
+.menuwrap .alts{display:flex;gap:8px;flex-wrap:wrap}.menuwrap .alts .label{width:100%}
+.menuwrap ul.issues{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.menuwrap ul.issues li{padding:9px 12px;border-radius:10px;font-size:14px;background:var(--warn-bg)}
+.menuwrap ul.issues li.bad{background:var(--bad-bg)}
+@keyframes fade{from{opacity:0}}
+.app.v2{max-width:none;padding:0;display:block;margin:0}
+
 /* crop editor: a dark, image-first workspace. Phone = full screen, result as a floating thumbnail; desktop = workspace + side panel */
 .editor{position:fixed;inset:0;z-index:20;background:var(--scrim);display:grid;place-items:center;overscroll-behavior:none;
   --ws:#151a19;--ws-line:rgba(255,255,255,.14);--ws-fg:#e9efed;--ws-muted:#a4b0ab;--crop:#ffffff;--crop-active:#5cc8ff;--shade:rgba(6,10,9,.62)}
@@ -229,89 +314,65 @@ details.more summary{cursor:pointer;font-size:14px;color:var(--muted);min-height
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#202B26"/><rect x="7" y="9" width="9" height="7" rx="1.5" fill="#55C98A"/><rect x="18" y="9" width="9" height="7" rx="1.5" fill="#55C98A" opacity=".6"/><rect x="7" y="18" width="9" height="7" rx="1.5" fill="#55C98A" opacity=".6"/><rect x="18" y="18" width="9" height="7" rx="1.5" fill="#55C98A" opacity=".35"/></svg>
-      <div><h1>ID Sheet Maker</h1><p>Passport pages, photo and optional PAN card on one A4 landscape PDF</p></div>
-    </div>
-    <span class="privacy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Cropping and name reading happen on this device</span>
+<div class="app v2" id="app2">
+  <header class="topbar2">
+    <svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#202B26"/><rect x="7" y="9" width="9" height="7" rx="1.5" fill="#55C98A"/><rect x="18" y="9" width="9" height="7" rx="1.5" fill="#55C98A" opacity=".6"/><rect x="7" y="18" width="9" height="7" rx="1.5" fill="#55C98A" opacity=".6"/><rect x="18" y="18" width="9" height="7" rx="1.5" fill="#55C98A" opacity=".35"/></svg>
+    <h1>ID Sheet Maker</h1>
+    <button class="newbtn" id="reset" title="Clear and start the next person"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 9M4 4v5h5"/></svg>New</button>
   </header>
+  <div class="main2">
+    <div class="confirmbar" id="resetConfirm" hidden><span>This sheet hasn't been downloaded or shared. Clear it and start the next person?</span><button class="btn btn-sm" id="resetYes">Clear</button><button class="btn btn-sm btn-ghost" id="resetNo">Keep</button></div>
+    <div class="progress" id="progress" hidden><span class="spin" aria-hidden="true"></span><span id="progressText">Reading files…</span></div>
+    <form class="pw" id="pwRow" hidden>
+      <label for="pw" id="pwLabel">This PDF is locked. Password (e-PAN: date of birth as DDMMYYYY):</label>
+      <div class="inrow"><input class="inp" type="password" id="pw" autocomplete="off"><button class="btn btn-primary" type="submit">Unlock</button><button class="btn btn-ghost" type="button" id="pwSkip">Skip</button></div>
+    </form>
 
-  <div class="cols">
-    <div class="stack">
-      <section class="card" aria-labelledby="s1">
-        <div class="step"><span class="n">01</span><h2 id="s1">Add documents</h2><span class="meta" id="trayCount"></span></div>
-        <div class="drop" id="drop">
-          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
-          <strong>Drop photos or scans here</strong>
-          <span class="hint">Add everything at once. Each file is searched for passport pages, passport photos and PAN cards.</span>
-          <label class="btn btn-primary">Choose files<input type="file" id="fileAll" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" multiple></label>
-          <div class="fmts" aria-label="Supported formats"><span>JPG</span><span>JPEG</span><span>PNG</span><span>WEBP</span><span>PDF</span></div>
-          <div class="progress" id="progress" hidden><span class="spin" aria-hidden="true"></span><span id="progressText">Reading files…</span></div>
-        </div>
-        <form class="pw" id="pwRow" hidden>
-          <label for="pw" id="pwLabel">This PDF is locked. Password (e-PAN: date of birth as DDMMYYYY):</label>
-          <div class="inrow"><input class="inp" type="password" id="pw" autocomplete="off"><button class="btn btn-primary" type="submit">Unlock</button><button class="btn btn-ghost" type="button" id="pwSkip">Skip</button></div>
-        </form>
-        <div id="trayWrap" hidden>
-          <p class="hint" style="margin-bottom:10px">Found in your files. Change the type if a guess is wrong.</p>
-          <div class="tray" id="tray"></div>
-        </div>
-      </section>
+    <section id="startView">
+      <div class="drop" id="drop">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+        <b>Add passport, photo and PAN</b>
+        <span class="f">PAN is optional · add everything at once</span>
+        <label class="btn btn-primary">Choose files<input type="file" id="fileAll" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" multiple></label>
+        <span class="f">JPG · PNG · WEBP · PDF</span>
+      </div>
+      <p class="safe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your documents stay on this device</p>
+    </section>
 
-      <section class="card" aria-labelledby="s2">
-        <div class="step"><span class="n">02</span><h2 id="s2">Check and adjust</h2><span class="meta" id="slotCount"></span></div>
-        <p class="hint">Documents are cropped, turned upright and placed automatically. Use <b>Adjust</b> to fine-tune a crop or rotate it.</p>
-        <div class="slots" id="slots"></div>
-      </section>
-    </div>
-
-    <div class="stack right">
-      <section class="card" aria-labelledby="s3">
-        <div class="step"><span class="n">03</span><h2 id="s3">Review and export</h2></div>
-        <div class="sheetbox">
-          <canvas id="sheet" width="1754" height="1240" role="img" aria-label="Preview of the A4 sheet"></canvas>
-          <div class="sheetcap"><span style="white-space:nowrap">A4 landscape · 297 × 210 mm</span><span id="sheetFill" style="white-space:nowrap">0 of 3 required placed</span></div>
-        </div>
-
-        <div class="fields">
-          <div class="field sub">
-            <label for="name">Name from the passport <span class="muted">(given name, then surname)</span></label>
-            <div class="inrow"><input class="inp small" type="text" id="name" placeholder="e.g. TAJ BEGUM SHAIK" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-sm" type="button" id="readAgain" title="Read the name from the passport data page again">Read again</button></div>
-            <p class="hint" id="nameSrc"></p>
-          </div>
-          <div class="field main">
-            <label for="fileName">PDF file name</label>
-            <input class="inp big" type="text" id="fileName" autocomplete="off" spellcheck="false" inputmode="text">
-            <p class="hint" id="fileHint">Made from the name. You can edit it.</p>
-          </div>
-        </div>
-
-        <div>
-          <div class="label" style="margin-bottom:6px">Checks</div>
-          <ul class="checks" id="checks" aria-live="polite"></ul>
-        </div>
-        <div class="ai" id="aiRow" hidden><button class="btn btn-sm" id="aiGo">Check with Claude</button><span class="hint" id="aiStatus">Reads the name from the passport, checks each document is upright and readable, and compares it with the PAN card if there is one. Sends reduced copies of the crops to Claude.</span></div>
-        <div class="faces" id="faces"></div>
-        <label class="confirm"><input type="checkbox" id="same"> <span id="sameText">The person looks the same in the photo and the passport</span></label>
-
-        <div class="actions">
-          <button class="btn btn-primary" id="dl" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</button>
-          <button class="btn btn-wa" id="share" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>Share to WhatsApp</button>
-          <button class="btn btn-ghost" id="reset">Start next person</button>
-        </div>
-        <div class="confirmbar" id="resetConfirm" hidden><span>This sheet hasn't been downloaded or shared. Clear it and start the next person?</span><button class="btn btn-sm" id="resetYes">Clear</button><button class="btn btn-sm btn-ghost" id="resetNo">Keep</button></div>
+    <section id="workView" class="work" hidden>
+      <div>
+        <div class="head"><h2>Sheet</h2><label class="addmore">+ Add more<input type="file" id="fileMore" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" multiple></label></div>
+        <div class="sheet2" id="sheetGrid" role="group" aria-label="A4 sheet: tap a part to adjust or replace it"></div>
+        <div class="under"><span>Tap a part to adjust or replace</span><span>A4 landscape</span></div>
         <div class="status" id="status" role="status" aria-live="polite"></div>
-
-        <details class="more">
-          <summary>Issue note</summary>
-          <div class="notebox" style="margin-top:8px"><div class="note" id="note">—</div><button class="btn btn-sm" id="copy">Copy</button></div>
-        </details>
-      </section>
-    </div>
+        <details class="other" id="otherWrap" hidden><summary id="otherCount"></summary><div class="tray" id="tray"></div></details>
+      </div>
+      <div class="side2">
+        <div>
+          <div class="lab"><label for="name">Name from passport</label><span>given name · surname</span></div>
+          <div class="namebox"><input class="inp" type="text" id="name" placeholder="e.g. TAJ BEGUM SHAIK" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="readAgain" title="Read the name from the passport again" aria-label="Read the name from the passport again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 9M4 4v5h5"/></svg></button></div>
+          <p class="tiny" id="nameSrc"></p>
+        </div>
+        <div>
+          <div class="lab"><label for="fileName">PDF file name</label></div>
+          <input class="inp" type="text" id="fileName" autocomplete="off" spellcheck="false">
+          <p class="tiny" id="fileHint" hidden></p>
+        </div>
+        <ul class="issues" id="checks" aria-live="polite"></ul>
+        <label class="same" id="sameRow"><input type="checkbox" id="same"><span id="sameText">Same person in photo and passport</span><span class="faces" id="faces"></span></label>
+        <div class="bar">
+          <button class="btn btn-primary" id="dl" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</button>
+          <button class="btn btn-wa" id="share" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>WhatsApp</button>
+        </div>
+        <div class="linkrow"><button class="linkbtn" id="copy" type="button">Copy issue note</button></div>
+        <div id="note" hidden></div>
+        <div id="aiRow" hidden><button id="aiGo" type="button"></button><span id="aiStatus"></span></div>
+      </div>
+    </section>
   </div>
 </div>
+<div class="menuwrap" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menuTitle"><div class="scrim" id="menuScrim"></div><div class="panel" id="menuPanel"></div></div>
+
 <div class="toast" id="toast" hidden role="status"><span id="toastText"></span><button class="btn btn-sm btn-ghost" id="toastUndo">Undo</button></div>
 
 
@@ -974,6 +1035,7 @@ const ICON={
   pos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18" opacity=".5"/></svg>',
   empty:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke-dasharray="3 2"/><path d="M12 9v6M9 12h6"/></svg>',
   ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>',
   opt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 12h10"/></svg>',
   warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v8M12 18.5v.5"/></svg>',
   bad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>',
@@ -994,80 +1056,85 @@ function deleteItem(p){
 $("toastUndo").onclick=()=>{if(!undo)return;items.splice(Math.min(undo.idx,items.length),0,undo.p);undo=null;hideToast();changed();render();scheduleOCR();};
 function toast(t,withUndo){$("toastText").textContent=t;$("toastUndo").hidden=!withUndo;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,withUndo?6000:3000);}
 function hideToast(){$("toast").hidden=true;if(!$("toastUndo").hidden)undo=null;}
-/* ---- render everything from `items` so thumbnails, cards, sheet, checks and PDF never drift apart ---- */
+/* ---- render everything from `items` so sheet, menu, checks and PDF never drift apart ---- */
+const GRID=["photo","data","pan","addr"];                  // the A4 layout: photo TL, passport data TR, PAN BL, address BR
+const SHORT={photo:"Photo",data:"Passport",pan:"PAN card",addr:"Address"};
+function slotState(key){const p=chosen(key),s=SLOT[key];if(!p)return s.optional?"opt":"bad";const iss=issuesFor(key).filter(i=>i.lvl!=="ok");return iss.some(i=>i.lvl==="bad")?"bad":iss.length?"warn":"ok";}
 function render(){
   dirty=true;
-  $("trayWrap").hidden=!items.length;
-  const files=new Set(items.map(p=>p.upload)).size,used=items.filter(p=>p.slot).length;
-  $("trayCount").textContent=items.length?`${items.length} found in ${files} file${files>1?"s":""}`:"";
+  const has=items.length>0;
+  $("startView").hidden=has;$("workView").hidden=!has;$("app2").classList.toggle("has-work",has);
+  // the sheet
+  const g=$("sheetGrid");g.textContent="";
+  for(const key of GRID){
+    const s=SLOT[key],p=chosen(key),st=slotState(key);
+    const cell=el("button","cell"+(p?"":" empty"+(s.optional?"":" need")));cell.type="button";
+    if(p){const c=thumb(p.out,720,520);cell.append(c);
+      cell.append(el("span","dot "+st,ICON[st==="ok"?"ok":st==="warn"?"warn":"bad"]));
+      const t=el("span","ctag");t.textContent=SHORT[key];cell.append(t);
+      cell.setAttribute("aria-label",`${s.title}: ${st==="ok"?"looks good":"needs a look"}. Tap for options`);
+      cell.onclick=()=>openMenu(key);}
+    else{cell.innerHTML=`<div><b>+ ${SHORT[key]}</b>${s.optional?"optional":"needed"}</div>`;cell.setAttribute("aria-label",`Add the ${s.title}${s.optional?" (optional)":""}`);
+      cell.onclick=()=>pickFor(key,false);}
+    g.append(cell);
+  }
+  // pages found but not on the sheet
+  const unused=items.filter(p=>!p.slot);
+  $("otherWrap").hidden=!unused.length;$("otherCount").textContent=`${unused.length} other page${unused.length>1?"s":""} found (not used)`;
   const tray=$("tray");tray.textContent="";
-  for(const p of items){
-    const tile=el("div","tile"+(p.slot?"":" unused")+(p.shown?"":" new"));p.shown=true;
-    const c=thumb(p.out,320,240);c.className="tthumb";c.setAttribute("role","img");c.setAttribute("aria-label",typeLabel(p)+" from "+displayName(p));tile.append(c);
-    const nm=el("div","tname");nm.textContent=displayName(p);nm.title=displayName(p);
-    const sub=el("div","tsub");sub.textContent=p.slot?(p.sure?"Detected":"Best guess"):(p.label||"Not used");
-    const sel=document.createElement("select");sel.id="as"+p.id;sel.setAttribute("aria-label","Document type for "+displayName(p));
-    [["","Not used"],...SLOTS.map(s=>[s.key,s.title])].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sel.append(o);});
-    sel.value=p.slot;sel.onchange=()=>{setSlot(p,sel.value);changed();render();scheduleOCR();};
-    const del=el("button","icon-btn",ICON.trash);del.type="button";del.dataset.tip="Delete";del.setAttribute("aria-label",`Delete ${displayName(p)} (${typeLabel(p)})`);del.onclick=()=>deleteItem(p);
-    tile.append(nm,sub,sel,del);tray.append(tile);
+  for(const p of unused){
+    const tile=el("div","tile unused");const c=thumb(p.out,320,240);c.className="tthumb";tile.append(c);
+    const sub=el("div","tsub");sub.textContent=p.label||"Not used";
+    const sel=document.createElement("select");sel.setAttribute("aria-label","Use this page as");
+    [["","Use as…"],...SLOTS.map(s=>[s.key,s.title])].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sel.append(o);});
+    sel.onchange=()=>{if(!sel.value)return;setSlot(p,sel.value);items.filter(x=>x.slot===p.slot).forEach(x=>x.picked=x===p);render();scheduleOCR();};
+    const del=el("button","icon-btn",ICON.trash);del.type="button";del.setAttribute("aria-label","Delete this page");del.onclick=()=>deleteItem(p);
+    tile.append(sub,sel,del);tray.append(tile);
   }
-  const box=$("slots");box.textContent="";let ready=0;
-  for(const s of SLOTS){
-    const p=chosen(s.key),iss=issuesFor(s.key);if(p&&!s.optional)ready++;
-    const card=el("article","slot"+(p?"":" missing"));card.setAttribute("aria-label",s.title);
-    const top=el("div","top"),th=el("div","sthumb");
-    if(p){const c=thumb(p.out,320,240);th.append(c);}else th.innerHTML=ICON.empty;
-    const info=el("div");info.style.minWidth="0";
-    const h3=el("h3");h3.textContent=s.title;if(s.optional){const t=el("span","tag");t.textContent="Optional";h3.append(t);}
-    const pos=el("div","pos",ICON.pos);pos.append(document.createTextNode(s.pos+" of the sheet"));
-    info.append(h3,pos);
-    if(p){const src=el("div","src");src.textContent=displayName(p);src.title=displayName(p);info.append(src);}
-    const chips=el("div","chips");
-    if(!p){const c=el("span","chip "+(s.optional?"opt":"bad"));c.textContent=s.optional?"Not added · only if needed":"Not added yet";chips.append(c);}
-    else if(!iss.some(i=>i.lvl!=="ok")){const c=el("span","chip ok");c.textContent="Looks good";chips.append(c);}
-    for(const i of iss){if(!p&&i.msg==="missing")continue;const c=el("span","chip "+i.lvl);c.textContent=i.msg[0].toUpperCase()+i.msg.slice(1);chips.append(c);}
-    info.append(chips);top.append(th,info);card.append(top);
-    if(p){const del=el("button","icon-btn",ICON.trash);del.type="button";del.dataset.tip="Delete";del.setAttribute("aria-label","Delete the "+s.title);del.onclick=()=>deleteItem(p);card.append(del);}
-    const acts=el("div","acts");
-    const up=el("label","btn",ICON.upload);up.append(document.createTextNode(p?"Upload New":"Upload"));
-    const fi=document.createElement("input");fi.type="file";fi.id="up_"+s.key;fi.accept=$("fileAll").accept;
-    fi.setAttribute("aria-label",(p?"Replace the ":"Upload the ")+s.title);
-    fi.onchange=()=>{const f=[...fi.files];fi.value="";if(f.length)addFiles(f,s.key,undefined,{replace:!!p});};up.append(fi);acts.append(up);
-    if(p){const b=el("button","btn",ICON.crop);b.type="button";b.append(document.createTextNode("Adjust"));b.onclick=()=>openEditor(p);acts.append(b);
-      const sv=el("button","icon-btn save",ICON.save);sv.type="button";sv.dataset.tip="Save cropped image";sv.setAttribute("aria-label","Save the cropped "+s.title+" as "+croppedName(p));sv.onclick=()=>saveCropped(p);acts.append(sv);}
-    card.append(acts);
-    const list=items.filter(x=>x.slot===s.key);
-    if(list.length>1){const alts=el("div","alts");const l=el("div","label");l.textContent=`${list.length} images found · tap one to use it`;alts.append(l);
-      for(const a of list){const b=el("button","alt"+(a===p?" sel":""));b.type="button";b.title=displayName(a);b.setAttribute("aria-label","Use "+displayName(a));b.setAttribute("aria-pressed",a===p?"true":"false");
-        b.append(thumb(a.out,136,96));b.onclick=()=>{list.forEach(x=>x.picked=false);a.picked=true;changed();render();scheduleOCR();};alts.append(b);}
-      card.append(alts);}
-    box.append(card);
-  }
-  $("slotCount").textContent=`${ready} of ${REQUIRED.length} required`+(chosen("pan")?" + PAN":"");
-  drawSheet();renderChecks();
+  renderChecks();
 }
 function placements(){
   return SLOTS.map(s=>{const p=chosen(s.key);if(!p)return null;const[x0,y0,x1,y1]=s.box,bw=x1-x0,bh=y1-y0;
     const f=Math.min(bw/p.out.width,bh/p.out.height),w=p.out.width*f,h=p.out.height*f;
     return{slot:s,p,x:x0+(bw-w)/2,y:y0+(bh-h)/2,w,h};}).filter(Boolean);
 }
-function drawSheet(){
-  const c=$("sheet"),ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,PAGE.w,PAGE.h);
-  const placed=placements();ctx.imageSmoothingQuality="high";
-  for(const s of SLOTS){if(placed.some(q=>q.slot===s))continue;const[x0,y0,x1,y1]=s.box;
-    ctx.setLineDash([14,10]);ctx.strokeStyle=s.optional?"#dfe5e2":"#c4cec9";ctx.lineWidth=3;ctx.strokeRect(x0,y0,x1-x0,y1-y0);ctx.setLineDash([]);
-    ctx.fillStyle=s.optional?"#aab4af":"#8a9690";ctx.font="500 38px 'IBM Plex Sans',sans-serif";ctx.textAlign="center";ctx.fillText(s.title,(x0+x1)/2,(y0+y1)/2-(s.optional?14:0));
-    if(s.optional){ctx.font="400 30px 'IBM Plex Sans',sans-serif";ctx.fillText("optional · left blank if not added",(x0+x1)/2,(y0+y1)/2+34);}}
-  for(const q of placed)ctx.drawImage(q.p.out,q.x,q.y,q.w,q.h);
-  const req=placed.filter(q=>!q.slot.optional).length;$("sheetFill").textContent=`${req} of ${REQUIRED.length} required placed`+(placed.length>req?" + PAN":"");
-}
 function faceCrop(slot){
   const p=chosen(slot);if(!p)return null;const c=p.out,W=c.width,H=c.height;
   const r={pan:[.03,.22,.22,.40],data:[.03,.08,.31,.56],photo:[0,0,1,1]}[slot];
-  const t=document.createElement("canvas");const sw=W*r[2],sh=H*r[3];t.height=168;t.width=Math.round(168*sw/sh);
+  const t=document.createElement("canvas");const sw=W*r[2],sh=H*r[3];t.height=108;t.width=Math.round(108*sw/sh);
   t.getContext("2d").drawImage(c,W*r[0],H*r[1],sw,sh,0,0,t.width,t.height);return t;
 }
+/* ---- add or replace a part straight from the sheet ---- */
+function pickFor(key,replace){const fi=document.createElement("input");fi.type="file";fi.accept=$("fileAll").accept;fi.multiple=!replace;
+  fi.onchange=()=>{const f=[...fi.files];if(f.length)addFiles(f,key,undefined,{replace});};fi.click();}
+/* ---- tap-a-part menu ---- */
+let menuKey=null;
+function openMenu(key){
+  const p=chosen(key);if(!p)return;menuKey=key;const s=SLOT[key],P=$("menuPanel");P.textContent="";
+  P.append(el("div","grab"));
+  const mt=el("div","mt");const b=el("b");b.id="menuTitle";b.textContent=s.title;const x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Close");x.onclick=closeMenu;mt.append(b,x);P.append(mt);
+  const big=el("div","big");big.append(thumb(p.out,900,600));P.append(big);
+  const iss=issuesFor(key).filter(i=>i.lvl!=="ok");
+  if(iss.length){const ul=el("ul","issues");for(const i of iss){const li=el("li",i.lvl);li.textContent=i.msg[0].toUpperCase()+i.msg.slice(1);ul.append(li);}P.append(ul);}
+  const act=(icon,label,fn,cls)=>{const a=el("button","act"+(cls?" "+cls:""),ICON[icon]);a.type="button";a.append(document.createTextNode(label));if(fn)a.onclick=fn;P.append(a);return a;};
+  act("crop","Adjust crop or rotate",()=>{closeMenu();openEditor(p);});
+  act("upload","Replace image",()=>{closeMenu();pickFor(key,true);});
+  act("save","Save cropped image",()=>{saveCropped(p);});
+  const sw=act("swap","Different document");const sel=document.createElement("select");sel.setAttribute("aria-label","Document type");
+  [["","Not used"],...SLOTS.map(t=>[t.key,t.title])].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sel.append(o);});
+  sel.value=p.slot;sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{setSlot(p,sel.value);if(sel.value)items.filter(x=>x.slot===sel.value).forEach(x=>x.picked=x===p);closeMenu();render();scheduleOCR();};sw.append(sel);sw.onclick=()=>sel.focus();
+  const list=items.filter(x=>x.slot===key);
+  if(list.length>1){const alts=el("div","alts");const l=el("div","label");l.textContent="Other images found for this part";alts.append(l);
+    for(const a of list){if(a===p)continue;const bt=el("button","alt");bt.type="button";bt.setAttribute("aria-label","Use this image instead");bt.append(thumb(a.out,136,96));
+      bt.onclick=()=>{list.forEach(q=>q.picked=q===a);closeMenu();render();scheduleOCR();};alts.append(bt);}P.append(alts);}
+  act("trash","Remove",()=>{closeMenu();deleteItem(p);},"del");
+  $("menu").hidden=false;x.focus();document.documentElement.style.overflow="hidden";
+}
+function closeMenu(){if($("menu").hidden)return;$("menu").hidden=true;document.documentElement.style.overflow="";const k=menuKey;menuKey=null;
+  const cells=[...$("sheetGrid").children];const i=GRID.indexOf(k);if(cells[i])cells[i].focus({preventScroll:true});}
+$("menuScrim").onclick=closeMenu;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden){e.preventDefault();closeMenu();}});
+
 /* ---- file names ---- */
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 function pdfNameFrom(n){const c=cleanName(n);return (c||"ID_SHEET_"+today())+".pdf";}
@@ -1097,28 +1164,25 @@ async function saveCropped(p){
   if(!blob){setStatus("Could not make the image.","bad");return;}
   await saveFile(name,blob);
 }
-/* ---- checks ---- */
+/* ---- checks: only what needs attention ---- */
 function renderChecks(){
   const ul=$("checks");ul.textContent="";
-  const add=(lvl,title,detail)=>{const li=el("li",lvl);li.append(el("span","dot",ICON[lvl]));const tx=el("div");const t=el("span","t");t.textContent=title;tx.append(t);
-    if(detail){const d=el("span","d");d.textContent=detail;tx.append(d);}li.append(tx);ul.append(li);
-    li.setAttribute("aria-label",title+": "+({ok:"OK",warn:"needs attention",bad:"missing or invalid"}[lvl])+(detail?". "+detail:""));};
+  const add=(lvl,txt)=>{const li=el("li",lvl);li.append(el("i",null,lvl==="ok"?"✓":"!"));const t=el("span");t.textContent=txt;li.append(t);ul.append(li);};
   const notes=[];
-  for(const s of SLOTS){const p=chosen(s.key),iss=issuesFor(s.key).filter(i=>i.lvl!=="ok");
-    if(!p&&s.optional){add("opt",s.title,"Optional · not added");continue;}
-    if(!p){add("bad",s.title,"Not added yet");notes.push(s.title.split(" (")[0]+" missing");continue;}
-    if(!iss.length)add("ok",s.title,"Present and clear");
-    else{const d=iss.map(i=>i.msg).join(" · ");add(iss.some(i=>i.lvl==="bad")?"bad":"warn",s.title,d[0].toUpperCase()+d.slice(1));notes.push(s.title.split(" (")[0]+" "+iss.map(i=>i.msg).join(", "));}}
-  for(const c of crossChecks()){add(c.lvl,c.lvl==="bad"?"Details don't match":"Details may not match",c.msg);notes.push(c.msg.replace(/\.$/,""));}
+  for(const s of SLOTS){const p=chosen(s.key);
+    if(!p){if(!s.optional){add("bad",`${s.title} is missing. Tap its space on the sheet to add it.`);notes.push(s.title+" missing");}continue;}
+    const iss=issuesFor(s.key).filter(i=>i.lvl!=="ok");
+    if(iss.length){const d=iss.map(i=>i.msg).join(", ");add(iss.some(i=>i.lvl==="bad")?"bad":"warn",`${s.title}: ${d}. Tap it to adjust or replace.`);notes.push(s.title.split(" (")[0]+" "+d);}}
+  for(const c of crossChecks()){add(c.lvl,c.msg);notes.push(c.msg.replace(/\.$/,""));}
   const nm=cleanName($("name").value);
-  if(!nm){add("bad","Name","Type the name exactly as printed on the passport");notes.push("name not entered");}
+  if(!nm&&chosen("data")){add("bad","Type the name as printed on the passport.");notes.push("name not entered");}
+  if(!ul.children.length&&REQUIRED.every(s=>chosen(s.key)))add("ok","All documents look good.");
   const haveFaces=["pan","data","photo"].filter(k=>chosen(k)).length>=2;
-  $("sameText").textContent=chosen("pan")?"The person looks the same in the photo, the passport and the PAN card":"The person looks the same in the photo and the passport";
-  if(haveFaces&&!$("same").checked){add("warn","Same person","Compare the faces below and tick the box if they match");notes.push("photo match not confirmed");}
-  else if(haveFaces)add("ok","Same person","Confirmed by you");
+  $("sameRow").hidden=!haveFaces;
+  $("sameText").textContent=chosen("pan")?"Same person in photo, passport and PAN":"Same person in photo and passport";
+  if(haveFaces&&!$("same").checked)notes.push("photo match not confirmed");
   const f=$("faces");f.textContent="";
-  for(const[k,l]of[["photo","Photo"],["data","Passport"],["pan","PAN"]]){const c=faceCrop(k);if(!c)continue;const fig=el("figure");fig.append(c);const cap=el("figcaption");cap.textContent=l;fig.append(cap);f.append(fig);}
-  $("same").closest("label").hidden=!haveFaces;
+  for(const k of["photo","data","pan"]){const c=faceCrop(k);if(c)f.append(c);}
   syncFileName();
   $("note").textContent=notes.length?notes.join("; ")+".":`No issues: ${chosen("pan")?"all four documents":"passport pages and photo"} present, clear and matching.`;
   $("dl").disabled=$("share").disabled=!placements().length;
@@ -1613,6 +1677,7 @@ function takeFiles(list){const all=[...list],good=all.filter(okType),bad=all.len
   if(bad)setStatus(`${bad} file${bad>1?"s":""} skipped: only JPG, PNG, WebP and PDF are supported.`,"bad");
   if(good.length)addFiles(good,"");}
 $("fileAll").onchange=e=>{takeFiles(e.target.files);e.target.value="";};
+$("fileMore").onchange=e=>{takeFiles(e.target.files);e.target.value="";};
 const drop=$("drop");
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over");}));
 ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over");}));
